@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Node (pptxgenjs deck build)
+node_modules/
+package-lock.json
+
+# Bulk raw event log (~32MB, fully reproducible with a fixed seed):
+#   python src/generate_data.py
+# Smaller derived files (users/outcomes/ground_truth/discovered_cycles/phase6
+# results) are kept committed so results are visible without running anything.
+data/events.parquet
+
+# OS/editor cruft
+.DS_Store
+Thumbs.db
