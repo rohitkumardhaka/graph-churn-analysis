@@ -1,0 +1,37 @@
+{
+  "loop_mismatch": {
+    "name": "Mismatch loop",
+    "sequence": [
+      "fare_mismatch_on_provider",
+      "route_entered",
+      "fares_loaded",
+      "fare_compared",
+      "provider_selected",
+      "deeplink_clicked"
+    ],
+    "planted_hazard_ratio": 4.0,
+    "affected_persona": "mismatch_burned",
+    "expected_volume": "low-medium"
+  },
+  "loop_permission_wall": {
+    "name": "Permission wall",
+    "sequence": [
+      "location_permission_denied",
+      "app_open"
+    ],
+    "planted_hazard_ratio": 6.0,
+    "affected_persona": "permission_blocked",
+    "expected_volume": "low"
+  },
+  "loop_no_cabs": {
+    "name": "No-cabs loop",
+    "sequence": [
+      "no_cabs_available",
+      "route_edited",
+      "fares_loaded"
+    ],
+    "planted_hazard_ratio": 2.0,
+    "affected_persona": "surge_sensitive_comparer",
+    "expected_volume": "high"
+  }
+}
