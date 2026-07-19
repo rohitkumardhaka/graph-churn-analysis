@@ -1,0 +1,83 @@
+[
+  {
+    "cycle": [
+      "fare_compared",
+      "provider_selected"
+    ],
+    "traversal_volume": 55047
+  },
+  {
+    "cycle": [
+      "fares_load_failed",
+      "route_entered"
+    ],
+    "traversal_volume": 27742
+  },
+  {
+    "cycle": [
+      "fare_compared",
+      "route_edited",
+      "fares_loaded"
+    ],
+    "traversal_volume": 25612
+  },
+  {
+    "cycle": [
+      "fare_compared",
+      "surge_shown"
+    ],
+    "traversal_volume": 13547
+  },
+  {
+    "cycle": [
+      "fare_compared",
+      "provider_selected",
+      "deeplink_clicked",
+      "fare_mismatch_on_provider",
+      "route_entered",
+      "fares_loaded"
+    ],
+    "traversal_volume": 13250
+  },
+  {
+    "cycle": [
+      "location_permission_denied",
+      "app_open"
+    ],
+    "traversal_volume": 11312
+  },
+  {
+    "cycle": [
+      "fares_loaded",
+      "no_cabs_available",
+      "route_edited"
+    ],
+    "traversal_volume": 5393
+  },
+  {
+    "cycle": [
+      "fares_loaded",
+      "surge_shown",
+      "route_edited"
+    ],
+    "traversal_volume": 5329
+  },
+  {
+    "cycle": [
+      "fare_compared",
+      "surge_shown",
+      "route_edited",
+      "fares_loaded"
+    ],
+    "traversal_volume": 3092
+  },
+  {
+    "cycle": [
+      "fare_compared",
+      "route_edited",
+      "fares_loaded",
+      "surge_shown"
+    ],
+    "traversal_volume": 2948
+  }
+]
