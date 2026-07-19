@@ -1,0 +1,127 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 850px;
+                 background-color: #111318;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "#ff003c", "font": {"color": "#e8e8e8"}, "id": "app_open", "label": "app_open", "shape": "dot", "size": 73.0, "title": "app_open\u003cbr\u003ereverse-PageRank (feeds churn): 0.2617"}, {"color": "#52c83c", "font": {"color": "#e8e8e8"}, "id": "app_background", "label": "app_background", "shape": "dot", "size": 26.898478072228784, "title": "app_background\u003cbr\u003ereverse-PageRank (feeds churn): 0.0458"}, {"color": "#ff343c", "font": {"color": "#e8e8e8"}, "id": "location_permission_denied", "label": "location_permission_denied", "shape": "dot", "size": 65.83659501501627, "title": "location_permission_denied\u003cbr\u003ereverse-PageRank (feeds churn): 0.2281"}, {"color": "#81c83c", "font": {"color": "#e8e8e8"}, "id": "route_entered", "label": "route_entered", "shape": "dot", "size": 31.99752005727184, "title": "route_entered\u003cbr\u003ereverse-PageRank (feeds churn): 0.0697"}, {"color": "#15c83c", "font": {"color": "#e8e8e8"}, "id": "booking_confirmed", "label": "booking_confirmed", "shape": "dot", "size": 20.31626587251253, "title": "booking_confirmed\u003cbr\u003ereverse-PageRank (feeds churn): 0.0150"}, {"color": "#2ac83c", "font": {"color": "#e8e8e8"}, "id": "deeplink_clicked", "label": "deeplink_clicked", "shape": "dot", "size": 22.55051972221629, "title": "deeplink_clicked\u003cbr\u003ereverse-PageRank (feeds churn): 0.0255"}, {"color": "#00c83c", "font": {"color": "#e8e8e8"}, "id": "fare_mismatch_on_provider", "label": "fare_mismatch_on_provider", "shape": "dot", "size": 18.0, "title": "fare_mismatch_on_provider\u003cbr\u003ereverse-PageRank (feeds churn): 0.0042"}, {"color": "#6ec83c", "font": {"color": "#e8e8e8"}, "id": "fare_compared", "label": "fare_compared", "shape": "dot", "size": 29.931871837012373, "title": "fare_compared\u003cbr\u003ereverse-PageRank (feeds churn): 0.0600"}, {"color": "#38c83c", "font": {"color": "#e8e8e8"}, "id": "provider_selected", "label": "provider_selected", "shape": "dot", "size": 24.09911642538995, "title": "provider_selected\u003cbr\u003ereverse-PageRank (feeds churn): 0.0327"}, {"color": "#0dc83c", "font": {"color": "#e8e8e8"}, "id": "route_edited", "label": "route_edited", "shape": "dot", "size": 19.42475415434446, "title": "route_edited\u003cbr\u003ereverse-PageRank (feeds churn): 0.0109"}, {"color": "#0cc83c", "font": {"color": "#e8e8e8"}, "id": "surge_shown", "label": "surge_shown", "shape": "dot", "size": 19.372374847996298, "title": "surge_shown\u003cbr\u003ereverse-PageRank (feeds churn): 0.0106"}, {"color": "#14c83c", "font": {"color": "#e8e8e8"}, "id": "fares_load_failed", "label": "fares_load_failed", "shape": "dot", "size": 20.228333942322305, "title": "fares_load_failed\u003cbr\u003ereverse-PageRank (feeds churn): 0.0146"}, {"color": "#77c83c", "font": {"color": "#e8e8e8"}, "id": "fares_loaded", "label": "fares_loaded", "shape": "dot", "size": 30.83445839090975, "title": "fares_loaded\u003cbr\u003ereverse-PageRank (feeds churn): 0.0643"}, {"color": "#05c83c", "font": {"color": "#e8e8e8"}, "id": "no_cabs_available", "label": "no_cabs_available", "shape": "dot", "size": 18.55572511172956, "title": "no_cabs_available\u003cbr\u003ereverse-PageRank (feeds churn): 0.0068"}]);
+                  edges = new vis.DataSet([{"arrows": "to", "color": "#4d79ff", "from": "app_open", "title": "app_open -\u003e app_background: 7375 transitions", "to": "app_background", "value": 6.331495750106147}, {"arrows": "to", "color": "#ff4d4d", "from": "app_open", "title": "app_open -\u003e location_permission_denied: 8467 transitions\u003cbr\u003e\u003cb\u003ePermission wall\u003c/b\u003e", "to": "location_permission_denied", "value": 6.414145950264641}, {"arrows": "to", "color": "#4d79ff", "from": "app_open", "title": "app_open -\u003e route_entered: 119746 transitions", "to": "route_entered", "value": 8.0}, {"arrows": "to", "color": "#4d79ff", "from": "booking_confirmed", "title": "booking_confirmed -\u003e app_background: 1782 transitions", "to": "app_background", "value": 5.481463847779341}, {"arrows": "to", "color": "#4d79ff", "from": "deeplink_clicked", "title": "deeplink_clicked -\u003e app_background: 3408 transitions", "to": "app_background", "value": 5.869456547117911}, {"arrows": "to", "color": "#4d79ff", "from": "deeplink_clicked", "title": "deeplink_clicked -\u003e booking_confirmed: 17855 transitions", "to": "booking_confirmed", "value": 6.860759794814614}, {"arrows": "to", "color": "#ff4d4d", "from": "deeplink_clicked", "title": "deeplink_clicked -\u003e fare_mismatch_on_provider: 6662 transitions\u003cbr\u003e\u003cb\u003eMismatch loop\u003c/b\u003e", "to": "fare_mismatch_on_provider", "value": 6.270636837616484}, {"arrows": "to", "color": "#4d79ff", "from": "fare_compared", "title": "fare_compared -\u003e app_background: 9441 transitions", "to": "app_background", "value": 6.47932215721194}, {"arrows": "to", "color": "#ff4d4d", "from": "fare_compared", "title": "fare_compared -\u003e provider_selected: 50047 transitions\u003cbr\u003e\u003cb\u003eMismatch loop\u003c/b\u003e", "to": "provider_selected", "value": 7.477745727890798}, {"arrows": "to", "color": "#4d79ff", "from": "fare_compared", "title": "fare_compared -\u003e route_edited: 9512 transitions", "to": "route_edited", "value": 6.483806859401858}, {"arrows": "to", "color": "#4d79ff", "from": "fare_compared", "title": "fare_compared -\u003e surge_shown: 4825 transitions", "to": "surge_shown", "value": 6.077543814899073}, {"arrows": "to", "color": "#4d79ff", "from": "fare_mismatch_on_provider", "title": "fare_mismatch_on_provider -\u003e app_background: 1638 transitions", "to": "app_background", "value": 5.431051601611501}, {"arrows": "to", "color": "#ff4d4d", "from": "fare_mismatch_on_provider", "title": "fare_mismatch_on_provider -\u003e route_entered: 3126 transitions\u003cbr\u003e\u003cb\u003eMismatch loop\u003c/b\u003e", "to": "route_entered", "value": 5.817766873890802}, {"arrows": "to", "color": "#4d79ff", "from": "fares_load_failed", "title": "fares_load_failed -\u003e app_background: 6109 transitions", "to": "app_background", "value": 6.2187686819074095}, {"arrows": "to", "color": "#4d79ff", "from": "fares_load_failed", "title": "fares_load_failed -\u003e route_entered: 7199 transitions", "to": "route_entered", "value": 6.317038275658272}, {"arrows": "to", "color": "#4d79ff", "from": "fares_loaded", "title": "fares_loaded -\u003e app_background: 5329 transitions", "to": "app_background", "value": 6.137008860829088}, {"arrows": "to", "color": "#ff4d4d", "from": "fares_loaded", "title": "fares_loaded -\u003e fare_compared: 80068 transitions\u003cbr\u003e\u003cb\u003eMismatch loop\u003c/b\u003e", "to": "fare_compared", "value": 7.759051221635379}, {"arrows": "to", "color": "#ff4d4d", "from": "fares_loaded", "title": "fares_loaded -\u003e no_cabs_available: 3653 transitions\u003cbr\u003e\u003cb\u003eNo-cabs loop\u003c/b\u003e", "to": "no_cabs_available", "value": 5.9110043606705265}, {"arrows": "to", "color": "#4d79ff", "from": "fares_loaded", "title": "fares_loaded -\u003e surge_shown: 12546 transitions", "to": "surge_shown", "value": 6.649524258565273}, {"arrows": "to", "color": "#4d79ff", "from": "location_permission_denied", "title": "location_permission_denied -\u003e app_background: 2567 transitions", "to": "app_background", "value": 5.699866355674353}, {"arrows": "to", "color": "#ff4d4d", "from": "location_permission_denied", "title": "location_permission_denied -\u003e app_open: 2845 transitions\u003cbr\u003e\u003cb\u003ePermission wall\u003c/b\u003e", "to": "app_open", "value": 5.761399016237294}, {"arrows": "to", "color": "#4d79ff", "from": "no_cabs_available", "title": "no_cabs_available -\u003e app_background: 2346 transitions", "to": "app_background", "value": 5.645994899994554}, {"arrows": "to", "color": "#ff4d4d", "from": "no_cabs_available", "title": "no_cabs_available -\u003e route_edited: 4265 transitions\u003cbr\u003e\u003cb\u003eNo-cabs loop\u003c/b\u003e", "to": "route_edited", "value": 6.003706531564106}, {"arrows": "to", "color": "#4d79ff", "from": "provider_selected", "title": "provider_selected -\u003e app_background: 2517 transitions", "to": "app_background", "value": 5.68809559152761}, {"arrows": "to", "color": "#ff4d4d", "from": "provider_selected", "title": "provider_selected -\u003e deeplink_clicked: 34898 transitions\u003cbr\u003e\u003cb\u003eMismatch loop\u003c/b\u003e", "to": "deeplink_clicked", "value": 7.261920778444899}, {"arrows": "to", "color": "#4d79ff", "from": "provider_selected", "title": "provider_selected -\u003e fare_compared: 5000 transitions", "to": "fare_compared", "value": 6.098867390265821}, {"arrows": "to", "color": "#4d79ff", "from": "route_edited", "title": "route_edited -\u003e app_background: 1820 transitions", "to": "app_background", "value": 5.494088282080721}, {"arrows": "to", "color": "#ff4d4d", "from": "route_edited", "title": "route_edited -\u003e fares_loaded: 14073 transitions\u003cbr\u003e\u003cb\u003eNo-cabs loop\u003c/b\u003e", "to": "fares_loaded", "value": 6.7182767883187235}, {"arrows": "to", "color": "#4d79ff", "from": "route_entered", "title": "route_entered -\u003e app_background: 3641 transitions", "to": "app_background", "value": 5.909035142520537}, {"arrows": "to", "color": "#4d79ff", "from": "route_entered", "title": "route_entered -\u003e fares_load_failed: 20543 transitions", "to": "fares_load_failed", "value": 6.944706936993801}, {"arrows": "to", "color": "#ff4d4d", "from": "route_entered", "title": "route_entered -\u003e fares_loaded: 95362 transitions\u003cbr\u003e\u003cb\u003eMismatch loop\u003c/b\u003e", "to": "fares_loaded", "value": 7.863694941584333}, {"arrows": "to", "color": "#4d79ff", "from": "route_entered", "title": "route_entered -\u003e no_cabs_available: 5866 transitions", "to": "no_cabs_available", "value": 6.194473797161727}, {"arrows": "to", "color": "#4d79ff", "from": "route_entered", "title": "route_entered -\u003e route_edited: 2335 transitions", "to": "route_edited", "value": 5.6431825695796105}, {"arrows": "to", "color": "#4d79ff", "from": "surge_shown", "title": "surge_shown -\u003e app_background: 1693 transitions", "to": "app_background", "value": 5.450810549607436}, {"arrows": "to", "color": "#4d79ff", "from": "surge_shown", "title": "surge_shown -\u003e fare_compared: 8722 transitions", "to": "fare_compared", "value": 6.431906970664132}, {"arrows": "to", "color": "#4d79ff", "from": "surge_shown", "title": "surge_shown -\u003e route_edited: 2552 transitions", "to": "route_edited", "value": 5.696359363935296}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {"edges": {"smooth": {"type": "dynamic"}}, "interaction": {"hover": true, "tooltipDelay": 100}};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>
